@@ -8,7 +8,7 @@ Welcome to the 42-webserv wiki!
 ### 役割
 
 - toyeah: HttpRequest, HttpResponseクラスの実装｡
-- jun: 静的ファイルを返す｡
+- jun: 静的ファイルを返す｡ HTTP/1.1 と CGI のRFCを読む｡
 - sso: とりあえず勉強｡
 
 ## マイルストーン
