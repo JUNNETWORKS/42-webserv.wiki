@@ -5,6 +5,12 @@ Welcome to the 42-webserv wiki!
 - 目標: 6月中クリア｡7月中には終わればよいな｡
 - 毎日夜12時くらいにボイチャに集まる｡
 
+### 役割
+
+- toyeah: HttpRequest, HttpResponseクラスの実装｡
+- jun: 静的ファイルを返す｡
+- sso: とりあえず勉強｡
+
 ## マイルストーン
 
 - [ ] `curl 127.0.0.1:8080/` でちゃんとHTTPレスポンスが返ってくる｡
