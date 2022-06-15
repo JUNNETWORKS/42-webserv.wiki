@@ -1,4 +1,6 @@
-RFC3875 メモ
+[RFC 3875 - The Common Gateway Interface (CGI) Version 1.1 日本語訳](https://tex2e.github.io/rfc-translater/html/rfc3875.html) メモ
+
+webservに必要そうな箇所のみ抜粋｡ すべての仕様が書いてあるわけではないので注意｡
 
 ## Section 3
 
