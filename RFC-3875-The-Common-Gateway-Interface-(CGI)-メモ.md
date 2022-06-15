@@ -321,3 +321,87 @@ Status は必ず指定する必要があり､ `302 'Found'` が含まれてい�
 
 ### 6.3 Response Header Fields
 
+クライアントへのレスポンスにはCGIヘッダーが1つ以上含まれている必要がある｡
+
+```
+      header-field    = CGI-field | other-field
+      CGI-field       = Content-Type | Location | Status
+      other-field     = protocol-field | extension-field
+      protocol-field  = generic-field
+      extension-field = generic-field
+      generic-field   = field-name ":" [ field-value ] NL
+      field-name      = token
+      field-value     = *( field-content | LWSP )
+      field-content   = *( token | separator | quoted-string )
+```
+
+フィールド名は大文字小文字区別しない｡フィールド値が空のものはフィールドが指定されなかったのと同じ扱い｡
+
+CGIスクリプトの出力の各ヘッダーは1行で指定さしなくては行けない｡ HTTPなどは複数の同じ名前のヘッダーがあった場合にそれらを統合して処理するが､それとは異なる｡
+
+#### 6.3.1. Content-Type
+
+```
+      Content-Type = "Content-Type:" media-type NL
+```
+
+CGIスクリプトがメッセージボディを返す場合は必ずこのヘッダーを共に出力しないといけない｡
+
+CGIスクリプトがメッセージボディを返すのにこのヘッダーを出力しない場合は､サーバー側でこのヘッダーの値を決定してはいけない｡ 文字セットの変更を除き､クライアントへはスクリプトの出力のまま返さないといけない｡
+
+#### 6.3.2. Location
+
+リダイレクトを表すときに使うヘッダー｡
+
+クライアントリダイレクトの場合は `<scheme>://` から始まるフルのURIを返し､ローカルリダイレクトの場合はローカルURIパスになる｡
+
+```
+      Location        = local-Location | client-Location
+      client-Location = "Location:" fragment-URI NL
+      local-Location  = "Location:" local-pathquery NL
+      fragment-URI    = absoluteURI [ "#" fragment ]
+      fragment        = *uric
+      local-pathquery = abs-path [ "?" query-string ]
+      abs-path        = "/" path-segments
+      path-segments   = segment *( "/" segment )
+      segment         = *pchar
+      pchar           = unreserved | escaped | extra
+      extra           = ":" | "@" | "&" | "=" | "+" | "$" | ","
+```
+
+`absoluteURI` の仕様は [RFC 2396 - Uniform Resource Identifiers (URI): Generic Syntax 日本語訳](https://tex2e.github.io/rfc-translater/html/rfc2396.html) のセクション3 に書いてある｡
+
+#### 6.3.3. Status
+
+HTTPレスポンスのステータスコードと同じと考えて良さそう｡
+
+```
+      Status         = "Status:" status-code SP reason-phrase NL
+      status-code    = "200" | "302" | "400" | "501" | extension-code
+      extension-code = 3digit
+      reason-phrase  = *TEXT
+```
+
+#### 6.3.4. Protocol-Specific Header Fields
+
+CGIスクリプトは `SERVER_PROTOCOL` に設定された値(HTTP/1.1など)に基づいてそのプロトコル固有のヘッダーを出力できる｡
+
+サーバーはCGIのヘッダーの構文とクライアントへのレスポンスのヘッダーの構文が異なる場合はヘッダーを変換しなくてはいけない｡
+
+例えば､CGIが出力で使う改行文字(LF)とHTTPレスポンスの改行文字(CRLF)が違うかもしれない｡
+
+また､スクリプトはサーバーとクライアント間の通信に影響を与えるようなヘッダーは出力してはならない (多分 `Connection` ヘッダーとかかな?)｡ そのようなヘッダーをCGIスクリプトが出力した場合はサーバー側で削除してもよい｡
+
+CGIスクリプトの出力ヘッダーとHTTPレスポンスヘッダーとの間に矛盾が生じた場合はそれを解決する努力をするべきである｡
+
+#### 6.3.5. Extension Header Fields
+
+CGI で追加定義されたヘッダーのヘッダー名は `X-CGI-` で始める必要がある｡
+
+サーバーは `X-CGI-` で始まるヘッダーを認識しないあるいは削除する可能性がある｡
+
+#### 6.4. Response Message-Body
+
+サーバーはスクリプトが出力するメッセージボディをすべて(EOFを受け取るまで)受け取る必要がある｡
+
+スクリプトが出力したメッセージボディは HEADリクエスト､Transfer-Encoding, Content-Codings, 文字セット を除き､なるべくそのままクライアントへのレスポンスのメッセージボディにとして返すべきである｡
