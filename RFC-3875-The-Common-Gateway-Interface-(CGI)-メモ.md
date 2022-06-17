@@ -1,7 +1,5 @@
 [RFC 3875 - The Common Gateway Interface (CGI) Version 1.1 日本語訳](https://tex2e.github.io/rfc-translater/html/rfc3875.html) メモ
 
-参考: [CGI(HTTPDヘッダー）環境変数の概要](http://bashhp.web.fc2.com/WWW/header.html)
-
 webservに必要そうな箇所のみ抜粋｡ すべての仕様が書いてあるわけではないので注意｡
 
 ## 3. Invoking the Script
@@ -45,6 +43,8 @@ meta-variable-name = "AUTH_TYPE" | "CONTENT_LENGTH" |
 ### メタ変数の紹介
 
 以下実装する必要の有りそうなメタ変数のみ書く｡全メタ変数が見たい場合は4.1参照｡
+
+参考: [CGI(HTTPDヘッダー）環境変数の概要](http://bashhp.web.fc2.com/WWW/header.html)
 
 #### CONTENT_LENGTH
 
