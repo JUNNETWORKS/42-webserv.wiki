@@ -76,8 +76,9 @@ meta-variable-name = "AUTH_TYPE" | "CONTENT_LENGTH" |
 
 #### GATEWAY_INTERFACE
 
-- スクリプトと通信するための方言(バージョン?)を定める｡
+- スクリプトと通信するためのCGIバージョンを定める｡
 - 必ずセットしないといけない? `The GATEWAY_INTERFACE variable MUST be set to the dialect of CGI being used by the server to communicate with the script.`
+- このRFCは `CGI/1.1` について述べているので､ `CGI/1.1` をセットしておけばよさそう｡
 
 #### PATH_INFO
 
