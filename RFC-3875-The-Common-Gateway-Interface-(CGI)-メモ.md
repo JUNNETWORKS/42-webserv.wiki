@@ -220,6 +220,8 @@ CGIリクエストを作成するサーバの名前とバージョン情報｡�
 
 サーバーは受信したすべてのヘッダーフィールドに対してメタ変数を作る必要はない｡ 特に `Authotization` や､ `Content-Type`, `Content-Length` はそれ用のメタ変数を使うべきで､`HTTP_AUTHORIZATION` や `HTTP_CONTENT_TYPE` は作らないべきである｡
 
+HTTP CGI で必要そうなメタ変数は [9.4 CGI Environment Variables - PERL IN A NUTSHELL](https://www.cs.ait.ac.th/~on/O/oreilly/perl/perlnut/ch09_04.htm) を参考にすれば良さそう｡
+
 ### リクエストボディ
 
 リクエストボディはスクリプトが標準入力を読み取ることによってデータを受け取れるようにする｡
