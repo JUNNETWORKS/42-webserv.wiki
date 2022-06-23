@@ -7,6 +7,18 @@ Content-Length に基づき受信するバイト数を制限するのはクラ�
 
 ## 文字コードについて
 
+CGIスクリプトに渡すメタ変数(環境変数)の値には拡張ASCIIコード(ISO-8859-1)を利用するっぽい?
+
+> Character set The US-ASCII character set [9], excluding NUL, is used for the definition of meta-variables, header fields and CHAR values; TEXT values use ISO-8859-1. The PATH_TRANSLATED value can contain any 8-bit byte except NUL. The newline (NL) sequence is LF; servers should also accept CR LF as a newline.
+
+[RFC3975 7.2 UNIX](https://tex2e.github.io/rfc-translater/html/rfc3875.html#:~:text=Character%20set%20The%20US%2DASCII%20character%20set%20%5B9%5D%2C%20excluding,servers%20should%20also%20accept%20CR%20LF%20as%20a%20newline.)
+
+HTTPでやり取りするときのパス上でのパーセントエンコーディングはUTF-8に従うらしい｡
+
+> When a new URI scheme defines a component that represents textual data consisting of characters from the Universal Character Set [UCS], the data should first be encoded as octets according to the UTF-8 character encoding [STD63]; then only those octets that do not correspond to characters in the unreserved set should be percent- encoded. For example, the character A would be represented as "A", the character LATIN CAPITAL LETTER A WITH GRAVE would be represented as "%C3%80", and the character KATAKANA LETTER A would be represented as "%E3%82%A2".
+
+[What character set should be used for URL encoding?](https://stackoverflow.com/a/29276623/8128376)
+
 ### HTTPリクエスト
 
 URIのエンコーディング｡つまり､HTTPリクエストのパスに使われる文字セットは UTF-8｡ それ以外は必要ない｡
